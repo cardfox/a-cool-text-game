@@ -5,6 +5,8 @@
 
 define e = Character("esolang enjoyer")
 
+default lollypops = 0
+
 
 # The game starts here.
 
@@ -46,14 +48,19 @@ menu:
 
 label one:
     "ok, here's one lollypop!"
-        jump pops
+    $ lollypops += 1
+    jump pops
 
 label two:
     "ok, here's two lollypops!"
-        jump pops
+    $ lollypops += 2
+    jump pops
 
-label two:
-    "happy pop/s!"
+label pops:
+
+    e "you now have [[[lollypops]] lollypops"
+
+    e "happy popping!"
 
 
     # This ends the game.
