@@ -17,10 +17,10 @@ label start:
     scene bg room
 
     # This shows a character sprite. A placeholder is used, but you can
-    # replace it by adding a file named "eileen happy.png" to the images
+    # replace it by adding a file named "esolang enjoyer happy.png" to the images
     # directory.
 
-    show eileen happy
+    show esolang enjoyer happy
 
     # These display lines of dialogue.
 
@@ -28,8 +28,11 @@ label start:
 
     e "I'm doing this so I can see if Hackatime is working!"
 
-    e "I'm doing this so I can see if Hackatime is working!"
+    e "Breaking news: hackatime works!!!"
 
+    e "this is a good sign, surely nothing else will go terribly wrong during my adventure through RenPy coding!"
+
+    e "lemme quote myself real quick: \"sometimes life gives you pineapples when you really wanted grapes, and that's ok.\""
 
 
     # This ends the game.
