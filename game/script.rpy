@@ -34,6 +34,27 @@ label start:
 
     e "lemme quote myself real quick: \"sometimes life gives you pineapples when you really wanted grapes, and that's ok.\""
 
+    e "anyhow, somethin's about to happen, so you can either have one lollypop or two lollypops. This isn't that important."
+
+menu:
+
+    "one lollypop":
+        jump one
+    
+    "two lollypops":
+        jump two
+
+label one:
+    "ok, here's one lollypop!"
+        jump pops
+
+label two:
+    "ok, here's two lollypops!"
+        jump pops
+
+label two:
+    "happy pop/s!"
+
 
     # This ends the game.
 
