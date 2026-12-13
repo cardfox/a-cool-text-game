@@ -88,7 +88,41 @@ label pops:
 
     m "different."
 
+    m "Whatever, it's probably nothing."
 
+    m "Feel free to have a look around!"
+
+label look:
+
+menu:
+    "What a nice entry building, mustve been a pain for whoever constructed them"
+
+    "Ogle the wall structures":
+        jump wall
+
+    "Gaze at the passerbys":
+        jump gaze
+    
+    "Ask entryperson about history":
+        jump ask
+
+    "Walk through and enter the gates":
+        jump go
+
+label wall:
+    "abc"
+    jump look
+
+label gaze:
+    "abc"
+    jump look
+
+label ask:
+    "abc"
+    jump look
+
+label go:
+    "you go in."
 
 
     # This ends the game.
