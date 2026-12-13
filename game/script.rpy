@@ -5,6 +5,8 @@
 
 define e = Character("esolang enjoyer")
 
+define m = Character("mentor")
+
 default lollypops = 0
 
 
@@ -58,9 +60,35 @@ label two:
 
 label pops:
 
-    e "you now have [[[lollypops]] lollypops"
+    e "you now have [[[lollypops]] lollypops!"
 
-    e "happy popping!"
+    e "Alright, now for some overly and overtly dense worldbuilding!"
+
+    e "just kidding I'll try keep it short"
+
+    e "..."
+
+    e "This world is not your own."
+
+    e "This world is unlike your own."
+
+    e "This world, unlike yours, has a main character."
+
+    e "Find them."
+
+    scene bg outside
+
+    show mentor serious
+
+    m "Greetings, new one."
+
+    m "Many come through these gates, be it for fame or for fortune."
+
+    m "You seem quite..."
+
+    m "different."
+
+
 
 
     # This ends the game.
