@@ -7,6 +7,8 @@ define e = Character("esolang enjoyer")
 
 define m = Character("mentor")
 
+define g = Character("guard")
+
 default lollypops = 0
 
 
@@ -110,15 +112,43 @@ menu:
         jump go
 
 label wall:
-    "abc"
+    "Granite bricks extend many stories up, guarding the fortified city against any and all invaders."
+
+    "Merlons covered the tops of the walls, crenels regularly creating gaps for arrows, spears, bazookas, and whatever technology they use here."
     jump look
 
 label gaze:
-    "abc"
+    "Cloaks and dresses of a vague asian origin float by you, seemingly oblivious to the weird kid dressed in white tees and jorts standing strangely among this peculiar crowd."
     jump look
 
 label ask:
-    "abc"
+    "Hello"
+    g "Hello."
+    "What's this place?"
+    g "It is the Origin, also known as Tegrat."
+    "Origin? Tegrat?"
+    g "It is a place of beginnings and of endings, of great joy and greater sorrows, where one may seek but not find, where one may listen but not hear."
+
+menu:
+    "This makes no sense.":
+        jump a
+
+    "I don't understand...":
+        jump b
+
+    "WHAT.":
+        jump c
+
+label a:
+    g "It doesn't have to right now."
+    jump look
+
+label b:
+    g "You don't need to, not yet."
+    jump look
+
+label c:
+    g "Give it some time."
     jump look
 
 label go:
@@ -128,3 +158,5 @@ label go:
     # This ends the game.
 
     return
+
+
