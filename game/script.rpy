@@ -234,6 +234,16 @@ label shops:
 
     "Ok, thank you!"
 
+    "Hey, by the way, do you know anything about a \"main character\""?
+
+    v "A what?"
+
+    "I'm not sure, I was told to find someone like that."
+
+    v "I don't know anything about that, sorry."
+
+    "Guess I'll keep looking."
+
 label stay:
     "Do you know where the places to stay are at? It'll be night pretty soon."
 
@@ -273,6 +283,16 @@ label library:
 
     "Oh, ok, thank you!"
 
+    "Hey, by the way, do you know anything about a \"main character\""?
+
+    v "A what?"
+
+    "I'm not sure, I was told to find someone like that."
+
+    v "I don't know anything about that, sorry."
+
+    "Guess I'll keep looking."
+
 label sightseeing:
     "I heard this place had interesting places and landmarks!"
 
@@ -302,9 +322,6 @@ label sightseeing:
 
     "Thanks!"
 
-    "You start walking towards the Museum."
-
-label donequestioning:
     "Hey, by the way, do you know anything about a \"main character\""?
 
     v "A what?"
@@ -326,7 +343,17 @@ label housed:
 
     v "Feel free to go walk around or something, I'm not trapping you here."
 
-    "You take a minute to absorb the layout and composition of the market."
+    "Hey, by the way, do you know anything about a \"main character\""?
+
+    v "A what?"
+
+    "I'm not sure, I was told to find someone like that."
+
+    v "I don't know anything about that, sorry."
+
+    "Guess I'll keep looking."
+
+    "You take a good minute to absorb the layout and composition of the market."
 
     "There was a mix of small stands and bigger store buildings. The stalls seemed to have more people, maybe because they were cheaper."
 
@@ -336,6 +363,16 @@ label homeless:
     "It's fine, I'll find a way."
 
     "Alright, if you insist!"
+
+    "Hey, by the way, do you know anything about a \"main character\""?
+
+    v "A what?"
+
+    "I'm not sure, I was told to find someone like that."
+
+    v "I don't know anything about that, sorry."
+
+    "Guess I'll keep looking."
 
     scene streets
 
