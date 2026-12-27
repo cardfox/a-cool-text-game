@@ -444,6 +444,8 @@ label homeless:
 
 label inn:
 
+    scene inn
+
     "Walking through the stalls, your eye catches on a faded sign, where faint text could be made out that said \"Inn\", next to the symbol of a deer."
 
     "You push the doors aside, a little scared, but are greeted with the faint smell of beeswax candles and  old books."
@@ -451,6 +453,8 @@ label inn:
     "There's a small table at the end of the corridor in front of you, with what looked like a receptionist sitting behind."
 
     "Hello?"
+
+    show receptionist happy
 
     r "Welcome to the Cervid Chalet!"
 
