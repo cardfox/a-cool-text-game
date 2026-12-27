@@ -11,6 +11,8 @@ define g = Character("guard")
 
 define v = Character("vendor")
 
+define r = Character("receptionist")
+
 default lollypops = 0
 
 
@@ -141,22 +143,23 @@ menu:
     "This makes no sense.":
         jump a
 
-    "I don't understand...":
-        jump b
-
-    "WHAT.":
-        jump c
-
 label a:
-    g "It doesn't have to right now."
-    jump look
+    "I don't understand any of that..."
 
-label b:
     g "You don't need to, not yet."
-    jump look
 
-label c:
+    "But none of that made sense!"
+
+    g "It doesn't have to right now."
+
+    "WHAT DO YOU MEAN????"
+
     g "Give it some time."
+
+    "..."
+
+    "Fine."
+
     jump look
 
 label go:
@@ -184,7 +187,7 @@ label go:
 
     "Hey, you sell maps, right?"
 
-    v "Yes yes, we have the best maps and directions! Do you need any help getting around?"
+    v "Yes! I'm Taffy, we have the best maps and directions! Do you need any help getting around?"
 
     "Oh yea, I was just wondering..."
 
@@ -193,9 +196,9 @@ menu:
 
     "Shops":
         jump shops
-    
-    "Places to stay":
-        jump stay
+
+    "Ask about history":
+        jump history
 
     "Library":
         jump library
@@ -216,25 +219,25 @@ label shops:
 
     "Are the sections for different things?"
 
-    v "<pulls out map>"
+    v "*pulls out map*"
 
     v "So you see us, right here?"
 
     v "This is just the entrance section, good job finding me and not the silly stuff they try to sell travellers."
 
-    v "Just north is all the expensive food stalls, although a lot of them are quite trash."
+    v "Just north is all the expensive food stalls, they get a lot of traffic even if a lot of them are quite trash."
 
-    v "There's way better food slightly west of those, but you wouldn't know that by looking, hah."
+    v "There's way better food slightly west of those, but no one seems to know that."
 
-    v "The stores selling tools and armory and all that stuff is east of where we are."
+    v "Tools and armory and all that stuff is a lil east of where we are."
 
-    v "But so many stores just go anywhere, finding space is hard."
+    v "Honestly it doesn't matter too much, the stalls just pop up anywhere."
 
     v "So go wherever you like!"
 
     "Ok, thank you!"
 
-    "Hey, by the way, do you know anything about a \"main character\""?
+    "Hey, by the way, do you know anything about a \"main character\"?"
 
     v "A what?"
 
@@ -244,12 +247,43 @@ label shops:
 
     "Guess I'll keep looking."
 
+    jump inn
+
+label history:
+    "Can you tell me about this place? The last person I asked was very unhelpful."
+
+    v "Sure! What about it?"
+
+    "How big is it?"
+
+    v "Well, it's about two and a half day's walk from one side to the other, although east to west is about 3 days."
+
+    v "*Pulls out map*"
+
+    v "We're shaped like this!"
+
+    v "I'm not sure how we came to be like this, but it was surely not without turbulent battles."
+
+    v "Anything else to ask?"
+
+    "How many people live here?"
+
+    v "I'm not sure, but I'd guess in the high hundreds of thousands. People move around a lot, especially here."
+
+    "Ok, cool."
+
+    "I had one more thing I wanted to ask!"
+
+    v "Go ahead!"
+
+    jump stay
+
 label stay:
     "Do you know where the places to stay are at? It'll be night pretty soon."
 
     v "Depends."
 
-    v "*pulls out map*"
+    v "*map noises*"
     
     v "The nicer places are northwest, near the Royal Gardens, but the cheaper places are just east of here."
 
@@ -283,7 +317,7 @@ label library:
 
     "Oh, ok, thank you!"
 
-    "Hey, by the way, do you know anything about a \"main character\""?
+    "Hey, by the way, do you know anything about a \"main character\"?"
 
     v "A what?"
 
@@ -292,6 +326,10 @@ label library:
     v "I don't know anything about that, sorry."
 
     "Guess I'll keep looking."
+
+    "Hey, by the way,"
+
+    jump stay
 
 label sightseeing:
     "I heard this place had interesting places and landmarks!"
@@ -304,7 +342,7 @@ label sightseeing:
 
     v "Sure they do!"
 
-    "<Thinking noises>"
+    "*Thinking noises*"
 
     "I will accept and process this later."
 
@@ -314,15 +352,15 @@ label sightseeing:
 
     "Pease write that down."
 
-    v "<Pulls out map>"
+    v "*Pulls out map*"
 
-    v "<Pulls out charcoal stick>"
+    v "*Pulls out charcoal stick*"
 
     v "Yeah, so it's just here, up here, around there, go straight and turn left and keep going!"
 
     "Thanks!"
 
-    "Hey, by the way, do you know anything about a \"main character\""?
+    "Hey, by the way, do you know anything about a \"main character\"?"
 
     v "A what?"
 
@@ -331,6 +369,18 @@ label sightseeing:
     v "I don't know anything about that, sorry."
 
     "Guess I'll keep looking."
+
+    "Thank you, Taffy!"
+
+    "No problem! Pleased I could help you!"
+
+    scene streets
+
+    "It's getting a bit dark, so it's best to find a place to stay for the night before heading out to that museum."
+
+    "You check your pockets for money, and you have about a day's pay, which should be enough for a room overnight."
+
+    jump inn
 
 label housed:
     "You know what, sounds good to me!"
@@ -343,7 +393,7 @@ label housed:
 
     v "Feel free to go walk around or something, I'm not trapping you here."
 
-    "Hey, by the way, do you know anything about a \"main character\""?
+    "Hey, by the way, do you know anything about a \"main character\"?"
 
     v "A what?"
 
@@ -359,12 +409,20 @@ label housed:
 
     "Most of them had a decent amount of people in it, nice to see a thriving economy."
 
+    "You spent a bit walking around among the business of the market, being careful not to stray too far from the vendor."
+
+    scene vendor
+
+    v "Alright, I'm just about done here, just put that box over there for me."
+
+    "On it boss!"
+
 label homeless:
     "It's fine, I'll find a way."
 
     "Alright, if you insist!"
 
-    "Hey, by the way, do you know anything about a \"main character\""?
+    "Hey, by the way, do you know anything about a \"main character\"?"
 
     v "A what?"
 
@@ -381,6 +439,37 @@ label homeless:
     "Checking your pockets, you remember you actually do have some cash on hand, about a day's worth of pay."
 
     "That should be enough."
+
+    jump inn
+
+label inn:
+
+    "Walking through the stalls, your eye catches on a faded sign, where faint text could be made out that said \"Inn\", next to the symbol of a deer."
+
+    "You push the doors aside, a little scared, but are greeted with the faint smell of beeswax candles and  old books."
+
+    "There's a small table at the end of the corridor in front of you, with what looked like a receptionist sitting behind."
+
+    "Hello?"
+
+    r "Welcome to the Cervid Chalet!"
+
+    "Wait... but aren't Chalets alpine? Were clearly in a vaguely Asian setting, how does this work?"
+
+    r "Next you're going to ask how we're all speaking in English!"
+
+    "Now that I think about it, how are we all English-speaking? And why are all the signs English too?"
+
+    r "You know how Tolkien puts that translation thing at the beginning of his books?"
+
+    "The blatancy of these obvious anachronisms is getting concerning."
+
+    r "You're missing my point! This is an artistic endeavour, and so the relevant literary tools will be used to match"
+
+    "..."
+
+    "I see."
+
 
 
     # This ends the game.
