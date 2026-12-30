@@ -13,6 +13,12 @@ define v = Character("vendor")
 
 define r = Character("receptionist")
 
+define u = Character("[yourname]")
+
+define b = Character("Becky")
+
+default yourname = "Wren"
+
 default lollypops = 0
 
 
@@ -268,7 +274,7 @@ label history:
 
     "How many people live here?"
 
-    v "I'm not sure, but I'd guess in the high hundreds of thousands. People move around a lot, especially here."
+    v "I'm not sure. I'd guess in the high hundreds of thousands. People move around a lot, especially here."
 
     "Ok, cool."
 
@@ -287,7 +293,7 @@ label stay:
     
     v "The nicer places are northwest, near the Royal Gardens, but the cheaper places are just east of here."
 
-    v "Oh and ofc there's the streets but there's no way you're staying there, right?"
+    v "Oh and of course there's the streets but there's no way you're staying there, right?"
 
     v "Right?"
 
@@ -307,7 +313,7 @@ menu:
         jump homeless
 
 label library:
-    "Where can I find the library? This place seems very interesting, I would love to know about it's history!"
+    "Where can I find the library? This place seems very interesting, I would love to learn about it's history!"
 
     v "We have a couple, actually!"
 
@@ -372,7 +378,18 @@ label sightseeing:
 
     "Thank you, Taffy!"
 
-    "No problem! Pleased I could help you!"
+    v "No problem! Pleased I could help you!"
+
+    v "By the way, what's your name?"
+
+    $ yourname = renpy.input("Set your name")
+
+    $ yourname = yourname.strip()
+
+    if yourname == "":
+        $ yourname="Wren"
+
+    v "Well it was nice meeting you, [yourname]!"
 
     scene streets
 
@@ -383,7 +400,7 @@ label sightseeing:
     jump inn
 
 label housed:
-    "You know what, sounds good to me!"
+    "You know what, that would be very much appreciated!"
 
     v "Alright, since it's almost closing time, just wait here for about a half-hour."
 
@@ -417,6 +434,95 @@ label housed:
 
     "On it boss!"
 
+    "45 minutes later"
+
+    v "Alright, we're just about done here, let's go."
+
+    "You follow Taffy down a winding series of roads and streets and small shortcuts between buildings, all while both of you carry a noteworthy amount of things."
+
+    "The walk seems to go on forever, but hey, at least you get a chance to look at everything."
+
+    "The roads were paved for most of it, although there were frequent dirt paths. The houses seemed to never end, and the milticoloured ceramic rooftops seemed to extend forever."
+
+    "Finally you stop in front of a building that looked very much like the rest, thin and tall, with two stories and windows that seemed just a little too high up."
+
+    v "Here we are!"
+
+    v "Welcome to my humble abode, or whatever they say."
+
+    v "I inhereted this house from my parents! Who got it from their parents! Who got it from their parents! Who got it from their-"
+
+    "You immediately zone out, and start noticing the small row of plants to the right of the door."
+
+    v "Who got it from a long and expensive legal battle, who got it from their friend, who got it from winning the legendary battle of Khe!"
+
+    v "That's only around 50 generations back, but you get the point."
+
+    "Cool, what's that plant?"
+
+    v "Oh that? Those are just creeping vines. Although they don't seem to creep or vine very well."
+
+    v "Look, I'm not too good at plants, I'm not a plant person, but you can ask Becky, who's probably upstairs trying to build a flying tortise."
+
+    "That's... cool."
+
+    v "Oh no, I was making stuff up, I have no idea what she's actually doing, but it's probably something weird and interesting!"
+
+    v "C'mon."
+
+    scene house
+
+    show vendor standing
+
+    v "Here is our main room, it's pretty messy because we were working on something."
+
+    show Becky happy
+
+    v "Hey, I picked up a stray, don't mind me."
+
+    b "Oh cool. How long are they staying for?"
+
+    v "Just for the night. Ain't that right, [yourname]?"
+
+    v "Oh, right, I forgot to introduce you two to each other."
+
+    v "Becky, this is [yourname]. [yourname], this is Becky."
+
+    v "I assumed you were here on some sort of quest, so I figured it was a good idea to help you with whatever you're trying to achieve."
+
+    b "Hello. I make things. Sometimes they work."
+
+    v "Yeah!"
+
+    v "Before we waste any more time, let me show you where you'll be staying."
+
+    scene upstairs
+
+    v "It's not that big of a room, but it's free so you better not complain about it."
+
+    "It's actually pretty nice, thank you!"
+
+    v "No problem. The mattress is a little small, whatever, you'll be fine."
+
+    v "Dinner is soon, and we always have too much food, so feel free to eat as much as you like."
+
+    v "You can go wonder outside if you want, but be aware that the streets are very very confusing. I can't get you back if you don't find your way back!"
+
+menu:
+    "Stay here":
+        jump here
+
+    "Go out":
+        jump explore
+
+label here:
+    "Yeah, I don't trust myself to do that."
+
+    v "Wise choice!"
+
+    v "You can just hang around, maybe find Becky with whatever she's up to."
+
+
 label homeless:
     "It's fine, I'll find a way."
 
@@ -448,7 +554,7 @@ label inn:
 
     "Walking through the stalls, your eye catches on a faded sign, where faint text could be made out that said \"Inn\", next to the symbol of a deer."
 
-    "You push the doors aside, a little scared, but are greeted with the faint smell of beeswax candles and  old books."
+    "You push the doors aside, a little scared, and get greeted with the faint smell of beeswax candles and  old books."
 
     "There's a small table at the end of the corridor in front of you, with what looked like a receptionist sitting behind."
 
@@ -468,13 +574,59 @@ label inn:
 
     "The blatancy of these obvious anachronisms is getting concerning."
 
-    r "You're missing my point! This is an artistic endeavour, and so the relevant literary tools will be used to match"
+    r "You're missing my point! This is an artistic endeavour, and so the relevant literary tools will be used to match!"
 
     "..."
 
     "I see."
 
+    "But why Cervid? I don't think many people would realise that cervid means deer."
 
+    r "Atmosphere, dear."
+
+    "I see."
+
+    "Anyways, I'm looking for a place to spend the night, is this the right place?"
+
+    r "It is!"
+
+    r "Since it's close to Cwejnes, we're offering a fifty percent discount on second level rooms and below!"
+
+    r "Sorry, I haven't explained our system yet."
+
+    "Wait, what's Cwejnes?"
+
+    r "It's the biggest thing ever, how have you not heard of it?"
+
+    "I'm... not from here."
+
+    r "But surely you would have heard something??"
+
+    "Apparently not, I did travel a really long way here"
+
+    r "I guess that would make sense."
+
+    r "Every year, our city hosts an event to try and figure out the meaning behing the Unknown Thing."
+
+    r "You know, the reason they made the Museum of the Unknown Thing."
+
+    r  "They have been doing this for 1200 years."
+
+    "So how does the festival work?"
+
+    r "Well, they put up banners and things, blue and yellow, the colours of the Unknown Thing, and people have their festivities and all that,"
+
+    r "But the thing everyone looks forward to is the Witnessing, where people will line up to try and be the one to decipher it!"
+
+    r "It's very exciting, everyone comes to watch it, they even move the walls aside so more people can see it!"
+
+    "They... nevermind."
+
+    "Would I be able to participate?"
+
+    r "There's no reason you won't! Sure the line gets really long, but they do tend to bias towards new people, because maybe you could be the one to unlock th emystery of the Unknown Thing!"
+
+    
 
     # This ends the game.
 
