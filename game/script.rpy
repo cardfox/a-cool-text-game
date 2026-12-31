@@ -3,24 +3,31 @@
 # Declare characters used by this game. The color argument colorizes the
 # name of the character.
 
-define e = Character("esolang enjoyer")
+define e = Character('esolang enjoyer', kind=nvl)
 
-define m = Character("mentor")
+define m = Character('mentor', kind=nvl)
 
-define g = Character("guard")
+define g = Character('guard', kind=nvl)
 
-define v = Character("vendor")
+define v = Character('vendor', kind=nvl)
 
-define r = Character("receptionist")
+define r = Character('receptionist', kind=nvl)
 
-define u = Character("[yourname]")
+define u = Character('[yourname]', kind=nvl)
 
-define b = Character("Becky")
+define b = Character('Becky', kind=nvl)
 
 default yourname = "Wren"
 
 default lollypops = 0
 
+default money = 50
+
+default room = 0
+
+define narrator = nvl_narrator
+
+define menu = nvl_menu
 
 # The game starts here.
 
@@ -53,6 +60,8 @@ label start:
     e "This is a good signs, and I hope nothing will go wrong as progress is made on this journey."
 
     e "I need to just quote myself real quick: \"sometimes life gives you pineapples when you really wanted grapes, and that's ok.\""
+
+    nvl clear
 
     e "Anyhow, somethin's about to happen, so you can either have one lollypop or two lollypops. This isn't that important."
 
@@ -508,6 +517,8 @@ label housed:
 
     v "You can go wonder outside if you want, but be aware that the streets are very very confusing. I can't get you back if you don't find your way back!"
 
+    $ room = 1
+
 menu:
     "Stay here":
         jump here
@@ -542,7 +553,7 @@ label homeless:
 
     "You wonder where you can stay."
 
-    "Checking your pockets, you remember you actually do have some cash on hand, about a day's worth of pay."
+    "Checking your pockets, you remember you actually do have some cash on hand, about $[money]."
 
     "That should be enough."
 
@@ -568,7 +579,7 @@ label inn:
 
     r "Next you're going to ask how we're all speaking in English!"
 
-    "Now that I think about it, how are we all English-speaking? And why are all the signs English too?"
+    "Good point, how is that? And why are all the signs English too?"
 
     r "You know how Tolkien puts that translation thing at the beginning of his books?"
 
@@ -578,7 +589,7 @@ label inn:
 
     "..."
 
-    "I see."
+    "Noted."
 
     "But why Cervid? I don't think many people would realise that cervid means deer."
 
@@ -590,7 +601,7 @@ label inn:
 
     r "It is!"
 
-    r "Since it's close to Cwejnes, we're offering a fifty percent discount on second level rooms and below!"
+    r "Since it's only a day to Cwejnes, we're offering a fifty percent discount on second level rooms and below!"
 
     r "Sorry, I haven't explained our system yet."
 
@@ -602,7 +613,7 @@ label inn:
 
     r "But surely you would have heard something??"
 
-    "Apparently not, I did travel a really long way here"
+    "Apparently not, I did travel a really long way here."
 
     r "I guess that would make sense."
 
@@ -624,9 +635,84 @@ label inn:
 
     "Would I be able to participate?"
 
-    r "There's no reason you won't! Sure the line gets really long, but they do tend to bias towards new people, because maybe you could be the one to unlock th emystery of the Unknown Thing!"
+    r "There's no reason you won't! Sure the line gets really long, but they do tend to bias towards new people, because maybe you could be the one to unlock the mystery of the Unknown Thing!"
 
-    
+    "How exciting!"
+
+    r "Yes, I know!"
+
+    r "Anyways, what room would you like? We have a couple on the first floor and few on the second, but if you want third floor or up, the only room we have is here, on floor 5."
+
+    "Well, I don't need the best room, I just need a place to stay, what's the cheapest option you have?"
+
+    r "That'll be the floor one room, furthest from the street. Are you sure you don't want a better room? It's not much more."
+
+    r "It's around $20 for the cheap one and for $2 more you get a roadside view, and a way better bed."
+
+menu:
+    "Cheap room":
+        jump cheap
+
+    "Slightly better room":
+        jump notcheap
+
+label cheap:
+    "I think the cheaper one sounds fine."
+
+    r "Fair, I mean it's not too bad for the price, we do pride ourselves for having the best value."
+
+    $ money -= 20
+
+    $ room = 2
+
+    "You now have $[money]."
+
+    r "Your room's just down the hallway, last one to the left."
+
+    "Fantastic, thanks."
+
+    "Hey by the way, have you heard any news about a \"main character\"?"
+
+    r "No, I haven't, sorry. I'll update you if I do!"
+
+    "Alright, thank you!"
+
+    scene cheaproom
+
+    "Arriving at your room, you look and see that it isn't too bad. The decoration is minimal, but it didn't feel cramped."
+
+    "The bed sits neatly against the left wall, with the window on the opposite side. There's a small desk on the far side, and a little stool next to it."
+
+    "The bed itself looks pretty nice. The blanked is soft, and the mattress and pillow aren't too firm."
+
+    "The faint smell of wood filled the entire room, presenting a calm sort of feeling."
+
+label notcheap:
+    "I have enough money, I'll get the slightly better room."
+
+    r "Great choice, I think it's really good for the money, we promise you won't regret this!"
+
+    $ money -= 22
+
+    $ room = 3
+
+    "You now have $[money]."
+
+    r "Your room's upstairs just over there, it'll be the third one to the left."
+
+    "Fantastic, thanks."
+
+    "Hey by the way, have you heard any news about a \"main character\"?"
+
+    r "No, I haven't, sorry. I'll update you if I do!"
+
+    "Alright, thank you!"
+
+    scene notcheaproom
+
+    "Arriving at your room, you immediately notice the quilted patchwork of the bed. It feels soft and well-loved, and the walls were painted a soft shade of mauve."
+
+    ""
 
     # This ends the game.
 
